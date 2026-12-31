@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tebak Plat Nusantara</title>
+  <meta name="description" content="Lihat plat nomornya, tebak asal daerahnya.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@500;600&family=Titan+One&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="truk">
+    <header class="bak">
+      <h1>Tebak Plat Nusantara</h1>
+      <p class="status"><span id="nomor-soal"></span><span id="skor"></span></p>
+    </header>
+
+    <section id="layar-main" class="bak-bawah">
+      <div class="plat" id="plat" role="img">
+        <span class="plat-nomor" id="plat-nomor"></span>
+        <span class="plat-masa" id="plat-masa"></span>
+      </div>
+      <h2>Plat dari mana nih?</h2>
+      <div class="pilihan" id="pilihan"></div>
+      <p class="celetukan" id="celetukan" aria-live="polite"></p>
+      <button class="tombol" id="lanjut" type="button" hidden>Lanjut</button>
+    </section>
+
+    <section id="layar-akhir" class="bak-bawah" hidden>
+      <h2 id="judul-akhir" tabindex="-1"></h2>
+      <p class="celetukan" id="pesan-akhir"></p>
+      <button class="tombol" id="ulang" type="button">Main lagi</button>
+    </section>
+
+    <div class="bumper" aria-hidden="true"></div>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
