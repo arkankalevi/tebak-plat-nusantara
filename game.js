@@ -52,6 +52,7 @@ function tampilkanSoal() {
   el("plat-masa").textContent = buatMasaBerlaku();
   el("plat").setAttribute("aria-label", `Plat nomor ${nomor}`);
   el("celetukan").textContent = "";
+  el("wilayah").textContent = "";
   el("lanjut").hidden = true;
 
   el("pilihan").replaceChildren(
@@ -82,6 +83,8 @@ function jawab(tombolDipilih, jawaban) {
   el("celetukan").textContent = benar
     ? `Bener! ${jawaban.celetukan}`
     : `Salah jalan. ${jawaban.kode} itu ${jawaban.asal}. ${jawaban.celetukan}`;
+
+  el("wilayah").textContent = `Wilayah ${jawaban.wilayah}`;
 
   perbaruiStatus();
   el("lanjut").textContent = indeks + 1 < daftarSoal.length ? "Lanjut" : "Lihat hasil";
