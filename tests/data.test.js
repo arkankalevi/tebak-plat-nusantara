@@ -16,6 +16,13 @@ test("setiap plat punya kode, asal, dan celetukan", () => {
   }
 });
 
+test("nama wilayah memakai ejaan yang sudah disepakati", () => {
+  const wilayah = ["Sumatera", "Jawa", "Bali dan Nusa Tenggara", "Kalimantan", "Sulawesi", "Maluku", "Papua"];
+  for (const plat of DATA_PLAT) {
+    assert.ok(wilayah.includes(plat.wilayah), `${plat.kode}: wilayah "${plat.wilayah}" tidak dikenal`);
+  }
+});
+
 test("kode dan asal tidak ada yang kembar", () => {
   for (const kolom of ["kode", "asal"]) {
     const isi = Array.from(DATA_PLAT, (plat) => plat[kolom]);
