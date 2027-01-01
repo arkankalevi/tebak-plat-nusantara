@@ -1,6 +1,7 @@
 # Roadmap Januari 2027
 
 Satu hari, satu fitur kecil. Centang setelah selesai.
+Sebelum commit, ganti semua `?v=` di `index.html` dengan bulan dan tanggal hari itu, misalnya `?v=0103`.
 
 ## Dasar
 
