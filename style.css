@@ -97,6 +97,7 @@ h1 {
 }
 
 .plat {
+  transform-origin: top center;
   display: inline-flex;
   flex-direction: column;
   align-items: center;

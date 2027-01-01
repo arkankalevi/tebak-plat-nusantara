@@ -47,6 +47,15 @@ function perbaruiStatus() {
   el("jalan").value = terjawab;
 }
 
+// Plat bergoyang seperti baru digantung, kecuali pemain meminta gerakan dikurangi.
+function goyangkanPlat() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  el("plat").animate(
+    [0, 4, -3, 1.5, 0].map((sudut) => ({ transform: `rotate(${sudut}deg)` })),
+    { duration: 600, easing: "ease-out" }
+  );
+}
+
 function tampilkanSoal() {
   const jawaban = daftarSoal[indeks];
   const nomor = buatNomorPlat(jawaban.kode);
@@ -54,6 +63,7 @@ function tampilkanSoal() {
   el("plat-nomor").textContent = nomor;
   el("plat-masa").textContent = buatMasaBerlaku();
   el("plat").setAttribute("aria-label", `Plat nomor ${nomor}`);
+  goyangkanPlat();
   el("celetukan").textContent = "";
   el("wilayah").textContent = "";
   el("lanjut").hidden = true;
