@@ -6,7 +6,19 @@ The look is borrowed from the back of an Indonesian truck: painted wooden planks
 
 ## Play
 
-Open `index.html` in a browser. There is nothing to install or build.
+Play online: https://arkankalevi.github.io/tebak-plat-nusantara/
+
+To run it locally, open `index.html` in a browser. There is nothing to install or build.
+
+Click a sign to answer, or press 1 to 4. The button at the top turns the music on and off.
+
+## Tests
+
+```bash
+node --test
+```
+
+This checks that every plate entry is complete and that no code or region appears twice.
 
 ## How it works
 
@@ -20,6 +32,7 @@ The first letters on an Indonesian plate show where the vehicle is registered. `
 | `game.js` | Questions, answers, score |
 | `musik.js` | Gamelan-style music, generated in the browser |
 | `latar.svg` | Background scenery |
+| `tests/` | Checks for the plate data |
 
 ## Built one day at a time
 
