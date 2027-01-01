@@ -139,6 +139,20 @@ h2 { margin: 22px 0 14px; font-size: 1.35rem; font-weight: 600; }
   cursor: pointer;
 }
 
+/* Nomor pintasan hanya berguna di perangkat dengan mouse dan keyboard. */
+@media (hover: hover) and (pointer: fine) and (min-width: 640px) {
+  .pilihan { counter-reset: nomor; }
+  .rambu { position: relative; padding-left: 34px; padding-right: 34px; }
+  .rambu::before {
+    counter-increment: nomor;
+    content: counter(nomor) / "";
+    position: absolute;
+    top: 6px;
+    left: 10px;
+    font-size: 1.05rem;
+  }
+}
+
 .rambu:hover:enabled { background: #00834e; }
 .rambu:disabled { cursor: default; }
 .rambu.lain { opacity: .45; }
