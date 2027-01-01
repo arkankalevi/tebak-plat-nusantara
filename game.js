@@ -7,6 +7,7 @@ const el = (id) => document.getElementById(id);
 let daftarSoal = [];
 let indeks = 0;
 let skor = 0;
+let terjawab = 0;
 
 function acakAngka(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -42,6 +43,8 @@ function buatPilihan(jawaban) {
 function perbaruiStatus() {
   el("nomor-soal").textContent = `Soal ${indeks + 1}/${daftarSoal.length}`;
   el("skor").textContent = `Skor ${skor}`;
+  el("jalan").max = daftarSoal.length;
+  el("jalan").value = terjawab;
 }
 
 function tampilkanSoal() {
@@ -72,6 +75,7 @@ function tampilkanSoal() {
 function jawab(tombolDipilih, jawaban) {
   const benar = tombolDipilih.dataset.kode === jawaban.kode;
   if (benar) skor++;
+  terjawab++;
 
   for (const tombol of el("pilihan").children) {
     tombol.disabled = true;
@@ -120,6 +124,7 @@ function mulai() {
   daftarSoal = acakUrutan(DATA_PLAT).slice(0, JUMLAH_SOAL);
   indeks = 0;
   skor = 0;
+  terjawab = 0;
   el("layar-akhir").hidden = true;
   el("layar-main").hidden = false;
   tampilkanSoal();
