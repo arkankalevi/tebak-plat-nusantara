@@ -14,7 +14,11 @@
   <main class="truk">
     <header class="bak">
       <h1>Tebak Plat Nusantara</h1>
-      <p class="status"><span id="nomor-soal"></span><span id="skor"></span></p>
+      <div class="status">
+        <span id="nomor-soal"></span>
+        <button class="tombol-musik" id="musik" type="button" aria-pressed="false">Musik mati</button>
+        <span id="skor"></span>
+      </div>
     </header>
 
     <section id="layar-main" class="bak-bawah">
@@ -39,5 +43,6 @@
 
   <script src="data.js"></script>
   <script src="game.js"></script>
+  <script src="musik.js"></script>
 </body>
 </html>

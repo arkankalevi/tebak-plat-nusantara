@@ -11,6 +11,7 @@ Satu hari, satu fitur kecil. Centang setelah selesai.
 Tambahkan entri di `data.js`. Nama `asal` tidak boleh kembar.
 
 - [x] 2 Jan: Sumatera (BL, BB, BA, BM, BP, BH, BG, BD, BE, BN)
+- [x] 2 Jan: latar pemandangan nusantara dan backsound gamelan
 - [ ] 3 Jan: Jawa Barat (E, F, T, Z)
 - [ ] 4 Jan: Jawa Tengah (G, H, K, R, AA, AD)
 - [ ] 5 Jan: Jawa Timur (M, N, P, S, W, AE, AG)

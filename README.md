@@ -2,7 +2,7 @@
 
 A small browser game about Indonesian license plates. You see a plate, you guess which region it comes from. Every answer gets a silly local comment.
 
-The look is borrowed from the back of an Indonesian truck: painted wooden planks, a hanging plate, and green road signs for the answers.
+The look is borrowed from the back of an Indonesian truck: painted wooden planks, a hanging plate, and green road signs for the answers. Behind it is the landscape every Indonesian child has drawn at school: two mountains, a sun, rice fields, and a road.
 
 ## Play
 
@@ -18,6 +18,8 @@ The first letters on an Indonesian plate show where the vehicle is registered. `
 | `style.css` | Truck theme |
 | `data.js` | Plate codes, regions, comments |
 | `game.js` | Questions, answers, score |
+| `musik.js` | Gamelan-style music, generated in the browser |
+| `latar.svg` | Background scenery |
 
 ## Built one day at a time
 
