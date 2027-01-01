@@ -1,25 +1,12 @@
 # Roadmap Januari 2027
 
-Target: 500 kontribusi GitHub pada 31 Januari. Posisi pada 2 Januari: 130.
+Rencana fitur harian. Setiap hari punya satu tema yang dipecah menjadi tugas kecil.
 
-Satu kotak di bawah ini sama dengan satu commit. Rencana 3 sampai 31 Januari berisi 13 commit per hari, total 377.
+## Cara kerja
 
-| Sampai tanggal | Perkiraan total |
-|---|---|
-| 2 Jan | 145 |
-| 7 Jan | 210 |
-| 14 Jan | 301 |
-| 21 Jan | 392 |
-| 28 Jan | 483 |
-| 31 Jan | 522 |
-
-## Aturan
-
-- Setiap commit mengubah sesuatu yang nyata. Tidak ada commit kosong atau tanggal yang dimundurkan.
 - Jalankan `node --test` sebelum push.
 - Sebelum push, ganti semua `?v=` di `index.html` dengan bulan dan tanggal hari itu, misalnya `?v=0103`.
-- Centang tugas di commit yang sama, jangan dibuat commit terpisah.
-- Push sebelum tengah malam. Kalau ada hari yang terlewat, kerjakan sisanya di hari berikutnya.
+- Centang tugas yang sudah selesai.
 - Kode plat dan fakta daerah dicek dulu ke sumber tepercaya.
 
 ## Sudah selesai
