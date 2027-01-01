@@ -1,5 +1,7 @@
 // Backsound ala gamelan yang dibuat langsung oleh browser, tanpa file audio.
 const KUNCI_MUSIK = "tebak-plat:musik";
+const VOLUME = 0.35;
+const LAMA_REDUP = 0.4; // detik untuk mengeraskan atau mengecilkan musik
 const TEMPO = 0.3; // detik per ketukan
 const NADA_DASAR = 294;
 // Slendro: lima nada dengan jarak hampir sama dalam satu oktaf (satuan sen).
@@ -18,6 +20,7 @@ let keluaran = null;
 let ketukan = 0;
 let waktuBerikutnya = 0;
 let penjadwal = null;
+let penunda = null;
 
 function frekuensi(nada) {
   const oktaf = Math.floor(nada / SLENDRO.length);
@@ -77,15 +80,24 @@ function perbaruiTombolMusik() {
   tombol.setAttribute("aria-pressed", String(menyala));
 }
 
+function ubahVolume(tujuan) {
+  const sekarang = audio.currentTime;
+  keluaran.gain.cancelScheduledValues(sekarang);
+  keluaran.gain.setValueAtTime(keluaran.gain.value, sekarang);
+  keluaran.gain.linearRampToValueAtTime(tujuan, sekarang + LAMA_REDUP);
+}
+
 function nyalakanMusik() {
   if (penjadwal !== null) return;
   if (!audio) {
     audio = new AudioContext();
     keluaran = audio.createGain();
-    keluaran.gain.value = 0.35;
+    keluaran.gain.value = 0;
     keluaran.connect(audio.destination);
   }
+  clearTimeout(penunda);
   audio.resume();
+  ubahVolume(VOLUME);
   waktuBerikutnya = audio.currentTime + 0.05;
   jadwalkan();
   penjadwal = setInterval(jadwalkan, 100);
@@ -96,7 +108,8 @@ function matikanMusik() {
   if (penjadwal === null) return;
   clearInterval(penjadwal);
   penjadwal = null;
-  audio.suspend();
+  ubahVolume(0);
+  penunda = setTimeout(() => audio.suspend(), LAMA_REDUP * 1000);
   perbaruiTombolMusik();
 }
 
