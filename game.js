@@ -40,7 +40,7 @@ function buatPilihan(jawaban) {
 }
 
 function perbaruiStatus() {
-  el("nomor-soal").textContent = `Soal ${indeks + 1} dari ${daftarSoal.length}`;
+  el("nomor-soal").textContent = `Soal ${indeks + 1}/${daftarSoal.length}`;
   el("skor").textContent = `Skor ${skor}`;
 }
 
