@@ -73,6 +73,13 @@ function jadwalkan() {
   }
 }
 
+// Dua nada naik untuk jawaban benar, dua nada turun untuk jawaban salah.
+function bunyikanJawaban(benar) {
+  if (penjadwal === null) return;
+  const nada = benar ? [7, 9] : [2, 0];
+  nada.forEach((n, i) => bilah(frekuensi(n), audio.currentTime + 0.02 + i * 0.14, 0.7, 0.5));
+}
+
 function perbaruiTombolMusik() {
   const menyala = penjadwal !== null;
   const tombol = document.getElementById("musik");

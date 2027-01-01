@@ -86,6 +86,7 @@ function jawab(tombolDipilih, jawaban) {
   const benar = tombolDipilih.dataset.kode === jawaban.kode;
   if (benar) skor++;
   terjawab++;
+  bunyikanJawaban(benar);
 
   for (const tombol of el("pilihan").children) {
     tombol.disabled = true;
