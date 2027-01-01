@@ -60,6 +60,7 @@ function tampilkanSoal() {
       tombol.type = "button";
       tombol.className = "rambu";
       tombol.textContent = plat.asal;
+      tombol.dataset.kode = plat.kode;
       tombol.addEventListener("click", () => jawab(tombol, jawaban));
       return tombol;
     })
@@ -68,12 +69,12 @@ function tampilkanSoal() {
 }
 
 function jawab(tombolDipilih, jawaban) {
-  const benar = tombolDipilih.textContent === jawaban.asal;
+  const benar = tombolDipilih.dataset.kode === jawaban.kode;
   if (benar) skor++;
 
   for (const tombol of el("pilihan").children) {
     tombol.disabled = true;
-    if (tombol.textContent === jawaban.asal) tombol.classList.add("benar");
+    if (tombol.dataset.kode === jawaban.kode) tombol.classList.add("benar");
     else if (tombol === tombolDipilih) tombol.classList.add("salah");
     else tombol.classList.add("lain");
   }
