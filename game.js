@@ -140,6 +140,13 @@ function mulai() {
   tampilkanSoal();
 }
 
+// Tombol 1 sampai 4 memilih jawaban sesuai urutannya.
+document.addEventListener("keydown", (kejadian) => {
+  if (kejadian.repeat || kejadian.ctrlKey || kejadian.altKey || kejadian.metaKey) return;
+  if (el("layar-main").hidden || !/^[1-4]$/.test(kejadian.key)) return;
+  el("pilihan").children[Number(kejadian.key) - 1]?.click();
+});
+
 el("lanjut").addEventListener("click", lanjut);
 el("ulang").addEventListener("click", mulai);
 mulai();
